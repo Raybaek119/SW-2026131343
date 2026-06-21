@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GreenHabit - Minimalist Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Auth Container -->
+  <div id="auth-container" class="container">
+    <div class="auth-card">
+      <div class="brand">
+        <div class="brand-logo">✔</div>
+        <h1>GreenHabit</h1>
+        <p class="brand-subtitle">Track your progress, build your streak.</p>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="auth-form">
+        <h2 id="auth-title">Log In to Your Account</h2>
+        
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter username" required autocomplete="username">
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter password (min. 8 characters)" required autocomplete="current-password">
+        </div>
+        
+        <div id="auth-message" class="message hidden"></div>
+        
+        <button type="submit" id="auth-btn" class="btn btn-primary">Log In</button>
+      </form>
+
+      <div class="auth-toggle">
+        <span id="toggle-text">Don't have an account?</span>
+        <button id="toggle-auth-mode" class="btn-link">Sign Up</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Container (Hidden by default) -->
+  <div id="dashboard-container" class="container hidden">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-logo">
+        <span class="logo-icon">✔</span>
+        <h2>GreenHabit</h2>
+      </div>
+      <div class="header-user">
+        <span id="user-greeting">Welcome, User</span>
+        <button id="logout-btn" class="btn btn-secondary">Log Out</button>
+      </div>
+    </header>
+
+    <!-- Main Grid Dashboard Layout -->
+    <main class="dashboard-grid">
+      <!-- Left Column: Tracking & Stats -->
+      <div class="dashboard-column flex-col">
+        <!-- Streak Card -->
+        <section class="card streak-card">
+          <div class="card-header">
+            <h3>Current Streak</h3>
+            <span class="icon-fire">🔥</span>
+          </div>
+          <div class="streak-body">
+            <span id="streak-count" class="streak-value">0</span>
+            <span class="streak-label">consecutive successful days</span>
+          </div>
+        </section>
+
+        <!-- Progress Card -->
+        <section class="card progress-card">
+          <div class="card-header">
+            <h3>Today's Completion</h3>
+            <span id="progress-percentage" class="progress-percentage">0%</span>
+          </div>
+          <div class="progress-bar-container">
+            <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+          </div>
+          <p class="progress-description">Complete all today's habits to secure your streak!</p>
+        </section>
+
+        <!-- Calendar Card -->
+        <section class="card calendar-card">
+          <div class="card-header">
+            <h3 id="calendar-title">Monthly Progress</h3>
+            <div class="calendar-nav">
+              <button id="prev-month" class="btn-icon">&lt;</button>
+              <span id="current-month-label" class="month-label">June 2026</span>
+              <button id="next-month" class="btn-icon">&gt;</button>
+            </div>
+          </div>
+          
+          <div class="calendar-grid-header">
+            <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+          </div>
+          <div id="calendar-days" class="calendar-grid-days"></div>
+          
+          <div class="calendar-legend">
+            <span>Less</span>
+            <div class="legend-cell color-gray" title="<50% complete"></div>
+            <div class="legend-cell color-light-green" title=">=50% complete"></div>
+            <div class="legend-cell color-dark-green" title="100% complete"></div>
+            <span>More</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Habits & Forms -->
+      <div class="dashboard-column flex-col">
+        <!-- Add Habit Card -->
+        <section class="card form-card">
+          <h3>Create New Habit</h3>
+          <form id="habit-form">
+            <div class="form-row">
+              <div class="form-group flex-grow">
+                <label for="habit-name">Habit Name</label>
+                <input type="text" id="habit-name" placeholder="E.g., Read 15 pages, Drink water" required>
+              </div>
+              <div class="form-group">
+                <label for="habit-category">Category</label>
+                <select id="habit-category" required>
+                  <option value="Health">Health</option>
+                  <option value="Work">Work</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Social">Social</option>
+                  <option value="Study">Study</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Repeat on Weekdays</label>
+              <div class="weekday-selector">
+                <label class="weekday-checkbox">
+                  <input type="checkbox" name="weekdays" value="Mon" checked>
+                  <span>M</span>
+                </label>
+                <label class="weekday-checkbox">
+                  <input type="checkbox" name="weekdays" value="Tue" checked>
+                  <span>T</span>
+                </label>
+                <label class="weekday-checkbox">
+                  <input type="checkbox" name="weekdays" value="Wed" checked>
+                  <span>W</span>
+                </label>
+                <label class="weekday-checkbox">
+                  <input type="checkbox" name="weekdays" value="Thu" checked>
+                  <span>T</span>
+                </label>
+                <label class="weekday-checkbox">
+                  <input type="checkbox" name="weekdays" value="Fri" checked>
+                  <span>F</span>
+                </label>
+                <label class="weekday-checkbox">
+                  <input type="checkbox" name="weekdays" value="Sat">
+                  <span>S</span>
+                </label>
+                <label class="weekday-checkbox">
+                  <input type="checkbox" name="weekdays" value="Sun">
+                  <span>S</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Add Habit</button>
+          </form>
+        </section>
+
+        <!-- Today's Habits Card -->
+        <section class="card habits-card">
+          <div class="card-header">
+            <h3>Today's Habits</h3>
+            <span id="today-weekday-label" class="today-tag">Monday</span>
+          </div>
+          
+          <div id="habits-list" class="habits-list">
+            <!-- Dynamic habits injected here -->
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
